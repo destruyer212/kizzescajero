@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cajero - KIZZEZ</title>
+  <link rel="stylesheet" href="css/cajero.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div><a href="index.html" class="volver">&larr; Volver</a></div>
+      <h1>MODULO DE CAJA — KIZZEZ</h1>
+      <div class="brand-info">Av. Principal 123, Los Olivos - Lima</div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="productos-panel">
+      <div class="panel-header">
+        <input id="buscar" type="search" placeholder="Buscar producto..." aria-label="Buscar producto" />
+        <button id="limpiar-busqueda" title="Limpiar búsqueda">✖</button>
+      </div>
+
+      <div id="productos" class="productos-grid"></div>
+    </section>
+
+    <aside class="carrito-panel">
+      <h2>Carrito</h2>
+
+      <form id="ventaForm">
+        <div class="cliente-block">
+          <label for="cliente">Nombre del cliente</label>
+          <input id="cliente" name="nombre" type="text" placeholder="Nombre del cliente" required />
+        </div>
+
+        <div class="dni-block">
+          <label for="dni">DNI o RUC</label>
+          <input id="dni" name="dni" type="text" placeholder="DNI o RUC del cliente" required />
+        </div>
+
+        <div class="pago-block">
+          <label for="metodo">Método de pago</label>
+          <select id="metodo" name="metodo">
+            <option value="Yape">Yape</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="lista-carrito" id="lista-carrito">
+        <div class="carrito-vacio">El carrito está vacío</div>
+      </div>
+
+      <div class="resumen">
+        <div><span>Subtotal:</span><span id="subtotal">S/ 0.00</span></div>
+        <div><span>IGV (18%):</span><span id="igv">S/ 0.00</span></div>
+        <div class="total"><span>Total:</span><span id="total">S/ 0.00</span></div>
+      </div>
+
+      <div class="acciones">
+        <button id="limpiar-carrito" class="btn-secondary" type="button">Limpiar</button>
+        <button id="cobrar" class="btn-primary" type="button">Cobrar y generar PDF</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="anio"></span> KIZZEZ — Av. Principal 123, Los Olivos - Lima
+  </footer>
+
+  <!-- Librería jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Tu JS -->
+  <script src="js/cajero.js"></script>
+
+  <script>
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
